@@ -1,0 +1,996 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 18,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div class=\"caption-pill\" data-track-index=\"1\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 8 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-intro\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-intro",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-hero\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-hero",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-radar\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-radar",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-chart\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-chart",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-drag\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-drag",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-ai\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-ai",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-csv\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-csv",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-outro\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-outro",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: cascadia code. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-intro\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-intro",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-intro\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-hero\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-hero",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-hero\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-radar\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-radar",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-radar\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-chart\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-chart",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-chart\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-drag\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-drag",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-drag\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-ai\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-ai",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-ai\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-csv\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-csv",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-csv\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-outro\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-outro",
+        "dataAttributes": {},
+        "sourceFile": "D:\\development\\Hackathon Projects\\PPP\\video\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-outro\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 6,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 13,
+        "selector": "#img-hero",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 42.93,
+          "top": 21.58,
+          "right": 1877.07,
+          "bottom": 976.9,
+          "width": 1834.14,
+          "height": 955.32
+        },
+        "containerSelector": "#scene-hero > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 72,
+          "top": 44,
+          "right": 1848,
+          "bottom": 970,
+          "width": 1776,
+          "height": 926
+        },
+        "overflow": {
+          "left": 29.07,
+          "right": 29.07,
+          "top": 22.42,
+          "bottom": 6.9
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-hero",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 42.93,
+          "y": 21.58,
+          "width": 1834.14,
+          "height": 955.32
+        },
+        "firstSeen": 13,
+        "lastSeen": 13,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 21.667,
+        "selector": "#img-radar",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 46.3,
+          "top": 20.75,
+          "right": 1873.7,
+          "bottom": 972.56,
+          "width": 1827.4,
+          "height": 951.81
+        },
+        "containerSelector": "#scene-radar > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 72,
+          "top": 44,
+          "right": 1848,
+          "bottom": 970,
+          "width": 1776,
+          "height": 926
+        },
+        "overflow": {
+          "left": 25.7,
+          "right": 25.7,
+          "top": 23.25,
+          "bottom": 2.56
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-radar",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 46.3,
+          "y": 20.75,
+          "width": 1827.4,
+          "height": 951.81
+        },
+        "firstSeen": 21.667,
+        "lastSeen": 21.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.667
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 39,
+        "selector": "#img-chart",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 45.41,
+          "top": 21.3,
+          "right": 1874.59,
+          "bottom": 974.03,
+          "width": 1829.17,
+          "height": 952.74
+        },
+        "containerSelector": "#scene-chart > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 72,
+          "top": 44,
+          "right": 1848,
+          "bottom": 970,
+          "width": 1776,
+          "height": 926
+        },
+        "overflow": {
+          "left": 26.59,
+          "right": 26.59,
+          "top": 22.7,
+          "bottom": 4.03
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-chart",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 45.41,
+          "y": 21.3,
+          "width": 1829.17,
+          "height": 952.74
+        },
+        "firstSeen": 39,
+        "lastSeen": 39,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 47.667,
+        "selector": "#img-drag",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 66.35,
+          "top": 39.4,
+          "right": 1853.65,
+          "bottom": 970.33,
+          "width": 1787.31,
+          "height": 930.93
+        },
+        "containerSelector": "#scene-drag > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 72,
+          "top": 44,
+          "right": 1848,
+          "bottom": 970,
+          "width": 1776,
+          "height": 926
+        },
+        "overflow": {
+          "left": 5.65,
+          "right": 5.65,
+          "top": 4.6
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-drag",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 66.35,
+          "y": 39.4,
+          "width": 1787.31,
+          "height": 930.93
+        },
+        "firstSeen": 47.667,
+        "lastSeen": 47.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.667
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 65,
+        "selector": "#img-ai",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 44.44,
+          "top": 17.23,
+          "right": 1875.56,
+          "bottom": 970.99,
+          "width": 1831.12,
+          "height": 953.75
+        },
+        "containerSelector": "#scene-ai > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 72,
+          "top": 44,
+          "right": 1848,
+          "bottom": 970,
+          "width": 1776,
+          "height": 926
+        },
+        "overflow": {
+          "left": 27.56,
+          "right": 27.56,
+          "top": 26.77
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-ai",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 44.44,
+          "y": 17.23,
+          "width": 1831.12,
+          "height": 953.75
+        },
+        "firstSeen": 65,
+        "lastSeen": 65,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          65
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 73.667,
+        "selector": "#img-csv",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 46.57,
+          "top": 23.28,
+          "right": 1873.43,
+          "bottom": 974.81,
+          "width": 1826.87,
+          "height": 951.54
+        },
+        "containerSelector": "#scene-csv > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 72,
+          "top": 44,
+          "right": 1848,
+          "bottom": 970,
+          "width": 1776,
+          "height": 926
+        },
+        "overflow": {
+          "left": 25.43,
+          "right": 25.43,
+          "top": 20.72,
+          "bottom": 4.81
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-csv",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 46.57,
+          "y": 23.28,
+          "width": 1826.87,
+          "height": 951.54
+        },
+        "firstSeen": 73.667,
+        "lastSeen": 73.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          73.667
+        ]
+      }
+    ],
+    "duration": 78,
+    "samples": [
+      4.333,
+      13,
+      21.667,
+      30.333,
+      39,
+      47.667,
+      56.333,
+      65,
+      73.667
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4.333,
+      21.667,
+      39,
+      56.333,
+      73.667
+    ],
+    "checked": 18,
+    "passed": 18
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 78 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 26 text elements stay under it for 0.5 s or more, the smallest \"[01] CEX–DEX Radar\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "[01] CEX–DEX Radar",
+        "selector": "#scene-intro > div:nth-of-type(3) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 443.19,
+          "y": 718.2,
+          "width": 237.61,
+          "height": 29
+        },
+        "time": 0.651,
+        "times": [
+          0.26,
+          0.651,
+          0.651,
+          0.651,
+          5.209,
+          5.209,
+          5.209,
+          14.194,
+          14.194,
+          14.194,
+          28.127,
+          28.127,
+          28.127,
+          44.144,
+          44.144,
+          44.144,
+          56.124,
+          56.124,
+          56.124,
+          67.192,
+          67.192,
+          67.192,
+          74.224,
+          74.614,
+          74.614,
+          74.614
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 4.297,
+        "elements": [
+          {
+            "selector": "#scene-intro > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "[01] CEX–DEX Radar",
+            "fontPx": 22,
+            "time": 0.651,
+            "seconds": 4.297
+          },
+          {
+            "selector": "#scene-intro > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "[02] 4-Pass NumPy Engine",
+            "fontPx": 22,
+            "time": 0.651,
+            "seconds": 4.297
+          },
+          {
+            "selector": "#scene-intro > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "[03] AI Pass 5 (60/40 OOS)",
+            "fontPx": 22,
+            "time": 0.651,
+            "seconds": 4.297
+          },
+          {
+            "selector": "#scene-hero > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "01 // SETUP",
+            "fontPx": 22,
+            "time": 5.209,
+            "seconds": 8.854
+          },
+          {
+            "selector": "#scene-radar > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "02 // RADAR",
+            "fontPx": 22,
+            "time": 14.194,
+            "seconds": 13.802
+          },
+          {
+            "selector": "#scene-chart > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "03 // REPLAY",
+            "fontPx": 22,
+            "time": 28.127,
+            "seconds": 15.886
+          },
+          {
+            "selector": "#scene-drag > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "04 // DRAG",
+            "fontPx": 22,
+            "time": 44.144,
+            "seconds": 11.849
+          },
+          {
+            "selector": "#scene-ai > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "05 // AI PASS 5",
+            "fontPx": 22,
+            "time": 56.124,
+            "seconds": 10.938
+          },
+          {
+            "selector": "#scene-csv > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "06 // JOURNAL",
+            "fontPx": 22,
+            "time": 67.192,
+            "seconds": 6.771
+          },
+          {
+            "selector": "#scene-outro > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "CoinMarketCap Pro + L2 Orderbooks",
+            "fontPx": 22,
+            "time": 74.614,
+            "seconds": 3.386
+          },
+          {
+            "selector": "#scene-outro > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "DexScreener Fallback",
+            "fontPx": 22,
+            "time": 74.614,
+            "seconds": 3.386
+          },
+          {
+            "selector": "#scene-outro > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "OpenRouter Structured JSON",
+            "fontPx": 22,
+            "time": 74.614,
+            "seconds": 3.386
+          },
+          {
+            "selector": "#scene-intro > div:nth-of-type(1)",
+            "text": "Build with CMC: API Hackathon // Markets & Trading Tools",
+            "fontPx": 24,
+            "time": 0.26,
+            "seconds": 4.688
+          },
+          {
+            "selector": "#scene-outro > div:nth-of-type(1)",
+            "text": "Zero Mock Data · Full-Stack FastAPI + NumPy",
+            "fontPx": 24,
+            "time": 74.224,
+            "seconds": 3.776
+          },
+          {
+            "selector": "#scene-hero > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Pick any Top-100 token or paste a , then set real order size ($50k).",
+            "fontPx": 27,
+            "time": 5.209,
+            "seconds": 8.854
+          },
+          {
+            "selector": "#scene-hero > div:nth-of-type(2) > span:nth-of-type(2) > strong:nth-of-type(1)",
+            "text": "0x / Solana contract",
+            "fontPx": 27,
+            "time": 5.209,
+            "seconds": 8.854
+          },
+          {
+            "selector": "#scene-radar > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Ranks Coinbase, Kraken, Binance & Raydium by live spread + depth slippage (bps).",
+            "fontPx": 27,
+            "time": 14.194,
+            "seconds": 13.802
+          },
+          {
+            "selector": "#scene-radar > div:nth-of-type(2) > span:nth-of-type(2) > strong:nth-of-type(1)",
+            "text": "Stop trusting mid-price.",
+            "fontPx": 27,
+            "time": 14.194,
+            "seconds": 13.802
+          },
+          {
+            "selector": "#scene-chart > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "transfers live 34.51 bps friction into a causal 4-pass NumPy curve vs. BTC.",
+            "fontPx": 27,
+            "time": 28.127,
+            "seconds": 15.886
+          },
+          {
+            "selector": "#scene-chart > div:nth-of-type(2) > span:nth-of-type(2) > strong:nth-of-type(1)",
+            "text": "snapshot → backtester",
+            "fontPx": 27,
+            "time": 28.127,
+            "seconds": 15.886
+          },
+          {
+            "selector": "#scene-drag > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "isolates -$386.28 slippage drag, Sharpe shift (-0.26), 95% VaR & MFE/MAE per pass.",
+            "fontPx": 27,
+            "time": 44.144,
+            "seconds": 11.849
+          },
+          {
+            "selector": "#scene-drag > div:nth-of-type(2) > span:nth-of-type(2) > strong:nth-of-type(1)",
+            "text": "Where alpha bleeds:",
+            "fontPx": 27,
+            "time": 44.144,
+            "seconds": 11.849
+          },
+          {
+            "selector": "#scene-ai > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "OpenRouter critiques and outputs validated parameters for Pass 5 counterfactual replay.",
+            "fontPx": 27,
+            "time": 56.124,
+            "seconds": 10.938
+          },
+          {
+            "selector": "#scene-ai > div:nth-of-type(2) > span:nth-of-type(2) > strong:nth-of-type(1)",
+            "text": "high-vol & sentiment regimes",
+            "fontPx": 27,
+            "time": 56.124,
+            "seconds": 10.938
+          },
+          {
+            "selector": "#scene-csv > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Replay your own or export/import portable .json artifacts cleanly across teams.",
+            "fontPx": 27,
+            "time": 67.192,
+            "seconds": 6.771
+          },
+          {
+            "selector": "#scene-csv > div:nth-of-type(2) > span:nth-of-type(2) > strong:nth-of-type(1)",
+            "text": "CSV trade history",
+            "fontPx": 27,
+            "time": 67.192,
+            "seconds": 6.771
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.52 s (1.04–4.56 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 1.042,
+        "seconds": 3.516,
+        "floorSeconds": 3,
+        "until": 4.558
+      }
+    ],
+    "enabled": true,
+    "step": 0.13000000000000256,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

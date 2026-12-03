@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "historyId": "1ff9377f-fe70-4257-83fc-113d5abc68d5",
+  "currentRevision": "a6c213b9-1469-470b-98da-1436c335252e",
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "c5b78548226e59f61016ca76dd4b3e9841c4bab53714a9752f587c8808de42c2",
+      "content": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\c5\\c5b78548226e59f61016ca76dd4b3e9841c4bab53714a9752f587c8808de42c2"
+    },
+    "render.ps1": {
+      "hash": "d14150b3bb300097e845af14afc49341cc5d8d001be88a870c84331339d625a9",
+      "content": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\d1\\d14150b3bb300097e845af14afc49341cc5d8d001be88a870c84331339d625a9"
+    },
+    "screenshots/01-hero-50k.png": {
+      "hash": "885252f616003804b2dca7a410fbfcb054a3edfc2187c6b4ebc85e677186ff32",
+      "content": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\88\\885252f616003804b2dca7a410fbfcb054a3edfc2187c6b4ebc85e677186ff32"
+    },
+    "screenshots/02-radar-venues.png": {
+      "hash": "e59ea2473f9ffe2d535b9e2b21b826a119968c43b5ff51b94d776cca85a8553d",
+      "content": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\e5\\e59ea2473f9ffe2d535b9e2b21b826a119968c43b5ff51b94d776cca85a8553d"
+    },
+    "screenshots/03-equity-chart-oos.png": {
+      "hash": "49f64af63588b746fcdd6b3a8d7ba369a91a050e88076a92b82b48f6d7aed0d0",
+      "content": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\49\\49f64af63588b746fcdd6b3a8d7ba369a91a050e88076a92b82b48f6d7aed0d0"
+    },
+    "screenshots/04-execution-drag-metrics.png": {
+      "hash": "2fbd727b9dadec497433a2cd0fe18aa9d9a65e2ae75e149cbd7873e02ab29454",
+      "content": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\2f\\2fbd727b9dadec497433a2cd0fe18aa9d9a65e2ae75e149cbd7873e02ab29454"
+    },
+    "screenshots/05-ai-regime-oos.png": {
+      "hash": "0e3a3e779d41975790a20c738e1943f5ac8034b2b33582618091f7d3027ca23c",
+      "content": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\0e\\0e3a3e779d41975790a20c738e1943f5ac8034b2b33582618091f7d3027ca23c"
+    },
+    "screenshots/06-csv-journal.png": {
+      "hash": "5ecf48eff6951f6a18cc362f58dd61913ef54b51671bc26d0ebe4ad3088ed046",
+      "content": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\5e\\5ecf48eff6951f6a18cc362f58dd61913ef54b51671bc26d0ebe4ad3088ed046"
+    },
+    "capture-shots.mjs": {
+      "hash": "83528d8a771bd2f71f427955b8867f61cdba430d3e0952bce4fa14875a258df6",
+      "content": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\83\\83528d8a771bd2f71f427955b8867f61cdba430d3e0952bce4fa14875a258df6"
+    }
+  },
+  "revisions": {
+    "ac5258ae-46ac-481d-9e5e-bf68a27cb8fa": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796218333419,
+      "endedAt": 1796218333426,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\06\\06b954f4a700942a542d540f31e73a5a30f36df32dd5eb297272d87b67b04f29",
+          "after": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\5c\\5c4b33c56a4da6ae36d5f5e60171adcec36843aac823c1c05b90f794771d7238"
+        },
+        "render.ps1": {
+          "before": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\1d\\1dde68f2b8262bb2ef516bda24fc2dba88e1da134d86d6fe39c2a2998d186b55",
+          "after": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\e4\\e4815094e5b269907ddae61a1c36493191a53a8379fcdd6ff3200921bf23073a"
+        }
+      }
+    },
+    "a6c213b9-1469-470b-98da-1436c335252e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796271180455,
+      "endedAt": 1796271180582,
+      "files": {
+        "capture-shots.mjs": {
+          "before": null,
+          "after": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\83\\83528d8a771bd2f71f427955b8867f61cdba430d3e0952bce4fa14875a258df6"
+        },
+        "index.html": {
+          "before": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\5c\\5c4b33c56a4da6ae36d5f5e60171adcec36843aac823c1c05b90f794771d7238",
+          "after": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\c5\\c5b78548226e59f61016ca76dd4b3e9841c4bab53714a9752f587c8808de42c2"
+        },
+        "render.ps1": {
+          "before": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\e4\\e4815094e5b269907ddae61a1c36493191a53a8379fcdd6ff3200921bf23073a",
+          "after": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\d1\\d14150b3bb300097e845af14afc49341cc5d8d001be88a870c84331339d625a9"
+        },
+        "screenshots/01-hero-50k.png": {
+          "before": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\07\\07503e0329844e670c82ef51dae6b3d74ef46d131222a23cad5cedd39758b0e6",
+          "after": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\88\\885252f616003804b2dca7a410fbfcb054a3edfc2187c6b4ebc85e677186ff32"
+        },
+        "screenshots/02-radar-venues.png": {
+          "before": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\6d\\6d56c3c3773801cd0e40e69f8289d987307101c3d2962bcb0861169fd73dc0a0",
+          "after": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\e5\\e59ea2473f9ffe2d535b9e2b21b826a119968c43b5ff51b94d776cca85a8553d"
+        },
+        "screenshots/03-equity-chart-oos.png": {
+          "before": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\07\\074a05ce0c2d38045dc8621ee3267e1b7a737438d07afb36ad9e554fdcb926a7",
+          "after": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\49\\49f64af63588b746fcdd6b3a8d7ba369a91a050e88076a92b82b48f6d7aed0d0"
+        },
+        "screenshots/04-execution-drag-metrics.png": {
+          "before": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\ba\\baea2b23f0d28f69a6b23341e200514d9dd94c90d9af47a973431a91c2b3e5b5",
+          "after": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\2f\\2fbd727b9dadec497433a2cd0fe18aa9d9a65e2ae75e149cbd7873e02ab29454"
+        },
+        "screenshots/05-ai-regime-oos.png": {
+          "before": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\5f\\5f41eb811a588fb8a4d403d8d706932638de51322f61b68a62638d7315afd56d",
+          "after": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\0e\\0e3a3e779d41975790a20c738e1943f5ac8034b2b33582618091f7d3027ca23c"
+        },
+        "screenshots/06-csv-journal.png": {
+          "before": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\11\\1102c4f6f91c773f64363797a21a78a180652afd7cf8296a34066082fe7e8c58",
+          "after": "C:\\Users\\Scarlet\\.cache\\hyperframes\\history\\1ff9377f-fe70-4257-83fc-113d5abc68d5\\blobs\\5e\\5ecf48eff6951f6a18cc362f58dd61913ef54b51671bc26d0ebe4ad3088ed046"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "a6c213b9-1469-470b-98da-1436c335252e",
+      "id": "a70b1dcb-c963-4c81-b904-3aa1688258f3"
+    },
+    "revisions": {
+      "ac5258ae-46ac-481d-9e5e-bf68a27cb8fa": [
+        {
+          "id": "ae6e2bae-aa43-40a8-a641-f253ae2c1124",
+          "scope": "project",
+          "report": "D:\\development\\Hackathon Projects\\PPP\\video\\.hyperframes\\artifacts\\checks\\ae6e2bae-aa43-40a8-a641-f253ae2c1124.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796218347980,
+          "contentHash": "5cdf3e1c1135909336de678b5ef3c3eb241e75c31afc3db8c25e89932c934a91",
+          "revision": "ac5258ae-46ac-481d-9e5e-bf68a27cb8fa",
+          "inputFingerprint": "7e8e39efea56e59b00cb4cc68a4d99a4df14f3dd88f10174123a33cda7ebc16b",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "a6c213b9-1469-470b-98da-1436c335252e": [
+        {
+          "id": "a70b1dcb-c963-4c81-b904-3aa1688258f3",
+          "scope": "project",
+          "report": "D:\\development\\Hackathon Projects\\PPP\\video\\.hyperframes\\artifacts\\checks\\a70b1dcb-c963-4c81-b904-3aa1688258f3.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796271195645,
+          "contentHash": "5cdf3e1c1135909336de678b5ef3c3eb241e75c31afc3db8c25e89932c934a91",
+          "revision": "a6c213b9-1469-470b-98da-1436c335252e",
+          "inputFingerprint": "9adb9bed85ff13394b44494665ecabb74c076296510009b9b68285a0c4d41d74",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "b7a92bc0-5c76-49a6-8031-2a836db03298",
+        "scope": "project",
+        "report": "D:\\development\\Hackathon Projects\\PPP\\video\\.hyperframes\\artifacts\\checks\\b7a92bc0-5c76-49a6-8031-2a836db03298.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796218265631,
+        "contentHash": "5d469542999185848bcf12f8674adebfabcf3524137e3d25cf32c09c290f0069",
+        "revision": null,
+        "inputFingerprint": "c765a5c12ac4894b1139e8a73d6b3d1fccc28aaec6c566275ee49a98f6529a71",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "bef8f777-1e66-425b-a9c6-5d58374591bd",
+      "completedAt": 1796271306471,
+      "output": "D:\\development\\Hackathon Projects\\PPP\\video\\leadline-demo.mp4",
+      "status": "completed",
+      "revision": "a6c213b9-1469-470b-98da-1436c335252e"
+    },
+    "retainedRevisions": [
+      "a6c213b9-1469-470b-98da-1436c335252e",
+      "ac5258ae-46ac-481d-9e5e-bf68a27cb8fa"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

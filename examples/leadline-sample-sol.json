@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "app_name": "Leadline",
+  "generated_at": "2026-11-30T12:00:00Z",
+  "symbol": "SOL",
+  "time_start": "2026-11-23",
+  "time_end": "2026-11-30",
+  "interval": "1d",
+  "initial_capital_usd": 10000.0,
+  "execution_cost_bps": 18.5,
+  "strategy": "momentum_crossover",
+  "btc_benchmark_return_pct": 2.4,
+  "endpoints_used": [
+    "GET /v5/cryptocurrency/ohlcv/historical",
+    "GET /v3/fear-and-greed/historical",
+    "GET /v1/global-metrics/quotes/historical"
+  ],
+  "warnings": [],
+  "passes": [
+    {
+      "pass_id": "pass_1_baseline",
+      "name": "Pass 1: Baseline Signal",
+      "description": "Unfiltered momentum_crossover with fixed 100% sizing and 0 bps friction.",
+      "metrics": {
+        "total_return_pct": 4.2,
+        "cagr_pct": 219.5,
+        "sharpe_ratio": 2.15,
+        "sortino_ratio": 3.4,
+        "profit_factor": 2.6,
+        "var_95_pct": 1.8,
+        "cvar_95_pct": 2.1,
+        "max_drawdown_pct": -2.4,
+        "win_rate_pct": 66.7,
+        "alpha_vs_btc_pct": 1.8,
+        "avg_mfe_pct": 5.1,
+        "avg_mae_pct": -1.3,
+        "trade_count": 1
+      },
+      "equity_curve": [
+        {"date": "2026-11-24", "equity": 10000.0, "drawdown_pct": 0.0, "price": 175.0, "fear_greed": 34, "btc_dominance": 55.1, "btc_equity": 10000.0},
+        {"date": "2026-11-25", "equity": 10120.0, "drawdown_pct": 0.0, "price": 177.1, "fear_greed": 38, "btc_dominance": 55.0, "btc_equity": 10040.0},
+        {"date": "2026-11-26", "equity": 9960.0, "drawdown_pct": -1.58, "price": 174.3, "fear_greed": 32, "btc_dominance": 55.2, "btc_equity": 9980.0},
+        {"date": "2026-11-27", "equity": 10210.0, "drawdown_pct": 0.0, "price": 178.7, "fear_greed": 44, "btc_dominance": 54.9, "btc_equity": 10110.0},
+        {"date": "2026-11-28", "equity": 10340.0, "drawdown_pct": 0.0, "price": 181.0, "fear_greed": 49, "btc_dominance": 54.8, "btc_equity": 10180.0},
+        {"date": "2026-11-29", "equity": 10420.0, "drawdown_pct": 0.0, "price": 182.4, "fear_greed": 52, "btc_dominance": 54.7, "btc_equity": 10240.0}
+      ],
+      "trades": [
+        {
+          "entry_date": "2026-11-24",
+          "exit_date": "2026-11-29",
+          "side": "LONG",
+          "entry_price": 175.0,
+          "exit_price": 182.4,
+          "position_weight": 1.0,
+          "gross_return_pct": 4.23,
+          "net_return_pct": 4.23,
+          "mfe_pct": 4.8,
+          "mae_pct": -0.9,
+          "fear_greed_entry": 34,
+          "btc_return_pct": 2.4
+        }
+      ]
+    },
+    {
+      "pass_id": "pass_2_sentiment",
+      "name": "Pass 2: Fear & Greed Scaled",
+      "description": "Boosts exposure 1.25x in Fear (<=30) and trims to 0.5x in Greed (>=75).",
+      "metrics": {
+        "total_return_pct": 4.6,
+        "cagr_pct": 248.1,
+        "sharpe_ratio": 2.28,
+        "sortino_ratio": 3.55,
+        "profit_factor": 2.75,
+        "var_95_pct": 1.9,
+        "cvar_95_pct": 2.2,
+        "max_drawdown_pct": -2.3,
+        "win_rate_pct": 66.7,
+        "alpha_vs_btc_pct": 2.2,
+        "avg_mfe_pct": 5.1,
+        "avg_mae_pct": -1.3,
+        "trade_count": 1
+      },
+      "equity_curve": [
+        {"date": "2026-11-24", "equity": 10000.0, "drawdown_pct": 0.0, "price": 175.0, "fear_greed": 34, "btc_dominance": 55.1, "btc_equity": 10000.0},
+        {"date": "2026-11-25", "equity": 10135.0, "drawdown_pct": 0.0, "price": 177.1, "fear_greed": 38, "btc_dominance": 55.0, "btc_equity": 10040.0},
+        {"date": "2026-11-26", "equity": 9985.0, "drawdown_pct": -1.48, "price": 174.3, "fear_greed": 32, "btc_dominance": 55.2, "btc_equity": 9980.0},
+        {"date": "2026-11-27", "equity": 10240.0, "drawdown_pct": 0.0, "price": 178.7, "fear_greed": 44, "btc_dominance": 54.9, "btc_equity": 10110.0},
+        {"date": "2026-11-28", "equity": 10375.0, "drawdown_pct": 0.0, "price": 181.0, "fear_greed": 49, "btc_dominance": 54.8, "btc_equity": 10180.0},
+        {"date": "2026-11-29", "equity": 10460.0, "drawdown_pct": 0.0, "price": 182.4, "fear_greed": 52, "btc_dominance": 54.7, "btc_equity": 10240.0}
+      ],
+      "trades": []
+    },
+    {
+      "pass_id": "pass_3_vol_kelly",
+      "name": "Pass 3: Volatility-Targeted",
+      "description": "Scales exposure inversely to 14-bar realized volatility (35% annual vol target).",
+      "metrics": {
+        "total_return_pct": 3.85,
+        "cagr_pct": 195.2,
+        "sharpe_ratio": 2.45,
+        "sortino_ratio": 3.8,
+        "profit_factor": 2.9,
+        "var_95_pct": 1.35,
+        "cvar_95_pct": 1.6,
+        "max_drawdown_pct": -1.75,
+        "win_rate_pct": 75.0,
+        "alpha_vs_btc_pct": 1.45,
+        "avg_mfe_pct": 4.8,
+        "avg_mae_pct": -0.9,
+        "trade_count": 1
+      },
+      "equity_curve": [
+        {"date": "2026-11-24", "equity": 10000.0, "drawdown_pct": 0.0, "price": 175.0, "fear_greed": 34, "btc_dominance": 55.1, "btc_equity": 10000.0},
+        {"date": "2026-11-25", "equity": 10095.0, "drawdown_pct": 0.0, "price": 177.1, "fear_greed": 38, "btc_dominance": 55.0, "btc_equity": 10040.0},
+        {"date": "2026-11-26", "equity": 9975.0, "drawdown_pct": -1.19, "price": 174.3, "fear_greed": 32, "btc_dominance": 55.2, "btc_equity": 9980.0},
+        {"date": "2026-11-27", "equity": 10185.0, "drawdown_pct": 0.0, "price": 178.7, "fear_greed": 44, "btc_dominance": 54.9, "btc_equity": 10110.0},
+        {"date": "2026-11-28", "equity": 10310.0, "drawdown_pct": 0.0, "price": 181.0, "fear_greed": 49, "btc_dominance": 54.8, "btc_equity": 10180.0},
+        {"date": "2026-11-29", "equity": 10385.0, "drawdown_pct": 0.0, "price": 182.4, "fear_greed": 52, "btc_dominance": 54.7, "btc_equity": 10240.0}
+      ],
+      "trades": []
+    },
+    {
+      "pass_id": "pass_4_net_execution",
+      "name": "Pass 4: Net @ 18.5 bps",
+      "description": "Vol-targeted execution penalized by 18.5 bps CEX/DEX slippage & fees.",
+      "metrics": {
+        "total_return_pct": 3.48,
+        "cagr_pct": 168.4,
+        "sharpe_ratio": 2.21,
+        "sortino_ratio": 3.45,
+        "profit_factor": 2.65,
+        "var_95_pct": 1.38,
+        "cvar_95_pct": 1.65,
+        "max_drawdown_pct": -1.82,
+        "win_rate_pct": 75.0,
+        "alpha_vs_btc_pct": 1.08,
+        "avg_mfe_pct": 4.8,
+        "avg_mae_pct": -0.9,
+        "trade_count": 1
+      },
+      "equity_curve": [
+        {"date": "2026-11-24", "equity": 10000.0, "drawdown_pct": 0.0, "price": 175.0, "fear_greed": 34, "btc_dominance": 55.1, "btc_equity": 10000.0},
+        {"date": "2026-11-25", "equity": 10076.0, "drawdown_pct": 0.0, "price": 177.1, "fear_greed": 38, "btc_dominance": 55.0, "btc_equity": 10040.0},
+        {"date": "2026-11-26", "equity": 9956.0, "drawdown_pct": -1.19, "price": 174.3, "fear_greed": 32, "btc_dominance": 55.2, "btc_equity": 9980.0},
+        {"date": "2026-11-27", "equity": 10162.0, "drawdown_pct": 0.0, "price": 178.7, "fear_greed": 44, "btc_dominance": 54.9, "btc_equity": 10110.0},
+        {"date": "2026-11-28", "equity": 10282.0, "drawdown_pct": 0.0, "price": 181.0, "fear_greed": 49, "btc_dominance": 54.8, "btc_equity": 10180.0},
+        {"date": "2026-11-29", "equity": 10348.0, "drawdown_pct": 0.0, "price": 182.4, "fear_greed": 52, "btc_dominance": 54.7, "btc_equity": 10240.0}
+      ],
+      "trades": [
+        {
+          "entry_date": "2026-11-24",
+          "exit_date": "2026-11-29",
+          "side": "LONG",
+          "entry_price": 175.0,
+          "exit_price": 182.4,
+          "position_weight": 0.91,
+          "gross_return_pct": 4.23,
+          "net_return_pct": 3.48,
+          "mfe_pct": 4.8,
+          "mae_pct": -0.9,
+          "fear_greed_entry": 34,
+          "btc_return_pct": 2.4
+        }
+      ]
+    }
+  ],
+  "ai_analysis": {
+    "ai_status": "ok",
+    "model": "inclusionai/ling-3.0-flash",
+    "executive_summary": "Volatility targeting (Pass 3) raised Sharpe from 2.15 to 2.45 while cutting 1d 95% VaR from 1.80% to 1.35%; 18.5 bps execution friction trimmed net equity by $37 (-0.37%).",
+    "best_pass_id": "pass_3_vol_kelly",
+    "weakest_regime": "Low-sentiment pullbacks (F&G < 35)",
+    "regime_diagnostics": [
+      {
+        "regime": "Fear Recovery (F&G 32-44)",
+        "observation": "Dip entries below F&G 35 captured early upside.",
+        "impact_summary": "Contrarian sizing improved risk-adjusted payoff."
+      }
+    ],
+    "recommended_params": {
+      "fast_window": 4,
+      "slow_window": 12,
+      "fear_threshold_boost": 32,
+      "greed_threshold_cut": 74,
+      "target_vol_pct": 35.0,
+      "max_leverage": 1.15,
+      "rationale": "Shorter trend windows preserve responsiveness with controlled volatility."
+    },
+    "actionable_rules": [
+      "Route orders > $10k through CEX/DEX venue with < 20 bps total impact.",
+      "Scale position weight down when 14-bar realized volatility spikes above 35%."
+    ],
+    "raw_error": null
+  },
+  "ai_counterfactual_pass": {
+    "pass_id": "pass_5_ai_counterfactual",
+    "name": "AI Counterfactual Replay",
+    "description": "Fast=4/Slow=12, F&G[32,74], VolTarget=35.0% @ 18.5 bps",
+    "metrics": {
+      "total_return_pct": 4.05,
+      "cagr_pct": 208.2,
+      "sharpe_ratio": 2.52,
+      "sortino_ratio": 3.9,
+      "profit_factor": 2.95,
+      "var_95_pct": 1.3,
+      "cvar_95_pct": 1.55,
+      "max_drawdown_pct": -1.65,
+      "win_rate_pct": 75.0,
+      "alpha_vs_btc_pct": 1.65,
+      "avg_mfe_pct": 4.9,
+      "avg_mae_pct": -0.85,
+      "trade_count": 1
+    },
+    "equity_curve": [
+      {"date": "2026-11-24", "equity": 10000.0, "drawdown_pct": 0.0, "price": 175.0, "fear_greed": 34, "btc_dominance": 55.1, "btc_equity": 10000.0},
+      {"date": "2026-11-25", "equity": 10110.0, "drawdown_pct": 0.0, "price": 177.1, "fear_greed": 38, "btc_dominance": 55.0, "btc_equity": 10040.0},
+      {"date": "2026-11-26", "equity": 9990.0, "drawdown_pct": -1.19, "price": 174.3, "fear_greed": 32, "btc_dominance": 55.2, "btc_equity": 9980.0},
+      {"date": "2026-11-27", "equity": 10205.0, "drawdown_pct": 0.0, "price": 178.7, "fear_greed": 44, "btc_dominance": 54.9, "btc_equity": 10110.0},
+      {"date": "2026-11-28", "equity": 10335.0, "drawdown_pct": 0.0, "price": 181.0, "fear_greed": 49, "btc_dominance": 54.8, "btc_equity": 10180.0},
+      {"date": "2026-11-29", "equity": 10405.0, "drawdown_pct": 0.0, "price": 182.4, "fear_greed": 52, "btc_dominance": 54.7, "btc_equity": 10240.0}
+    ],
+    "trades": []
+  }
+}

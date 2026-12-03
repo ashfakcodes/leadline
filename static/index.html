@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Leadline — CEX–DEX Execution Radar &amp; Quant Backtester</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=2">
+  <link rel="stylesheet" href="/static/styles.css?v=13">
+</head>
+<body>
+  <a href="#workspace-heading" class="skip-link visually-hidden">Skip to workspace</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="/static/logo.svg?v=1" alt="" class="brand-logo" width="22" height="22" aria-hidden="true">
+        <span class="brand-name">leadline</span>
+        <span class="brand-tag">v1.0 // cmc-api</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="hero-section" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-header">
+        <p class="eyebrow">EXECUTION INTELLIGENCE &amp; COUNTERFACTUAL BACKTESTING</p>
+        <button
+          type="button"
+          id="hero-toggle-btn"
+          class="btn-ghost hero-toggle-btn"
+          aria-expanded="true"
+          aria-controls="hero-collapsible"
+          hidden
+        >
+          <span id="hero-toggle-label">hide overview</span>
+          <span class="hero-chevron" aria-hidden="true">▾</span>
+        </button>
+      </div>
+      <div id="hero-collapsible" class="hero-collapsible">
+        <div class="hero-collapsible-inner">
+          <div class="hero-main">
+            <h1 id="hero-heading">Measure venue slippage before entry. Replay execution math after exit.</h1>
+            <p class="hero-copy">
+              Stop donating edge to thin pools and blind sizing. Leadline interrogates live
+              CoinMarketCap Pro CEX books, DEX liquidity, historical OHLCV, Fear &amp; Greed, and BTC
+              dominance in real time—stress-testing your execution across 4 ruthless quantitative
+              passes before AI exposes where the bleed happens.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="hero-doodle"
+            class="hero-doodle"
+            aria-label="Cycle decorative trading candlestick doodle"
+            title="Hover to scrub · Click to cycle tape"
+          >
+            <pre id="hero-doodle-pre" class="hero-doodle-pre" aria-hidden="true"></pre>
+            <span id="hero-doodle-tag" class="hero-doodle-tag" aria-hidden="true">[SLIPPAGE // BACKTEST]</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Tab Workspace -->
+    <section class="workspace" aria-labelledby="workspace-heading">
+      <h2 id="workspace-heading" tabindex="-1" class="visually-hidden">Leadline Workspace</h2>
+
+      <div class="tablist-row">
+        <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Leadline tools">
+          <button
+            type="button"
+            role="tab"
+            id="tab-radar"
+            aria-selected="true"
+            aria-controls="panel-radar"
+            tabindex="0"
+            focusgroupstart
+          >
+            [01] cex-dex radar
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-backtest"
+            aria-selected="false"
+            aria-controls="panel-backtest"
+            tabindex="-1"
+          >
+            [02] replay &amp; backtest
+          </button>
+        </div>
+
+        <div class="workspace-io">
+          <label for="import-json-workspace" class="btn-ghost file-trigger">
+            import .json
+            <input type="file" id="import-json-workspace" accept=".json,application/json" class="visually-hidden">
+          </label>
+          <button type="button" class="btn-ghost" id="btn-export-json" disabled>export .json</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: CEX-DEX RADAR -->
+      <div role="tabpanel" id="panel-radar" aria-labelledby="tab-radar" tabindex="0">
+        <div class="panel-body">
+          <search>
+            <form id="radar-form" class="terminal-form" novalidate>
+              <div class="field field-token">
+                <label for="radar-symbol">Token (Top 100 / Contract) <span aria-hidden="true">*</span></label>
+                <div class="token-picker-row">
+                  <input
+                    type="search"
+                    id="radar-search"
+                    placeholder="Filter or paste 0x / Solana contract"
+                    maxlength="128"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    aria-label="Filter top 100 tokens or enter contract address"
+                  >
+                  <button type="button" class="btn-secondary token-resolve-btn" id="radar-resolve-btn">resolve</button>
+                </div>
+                <select id="radar-symbol" name="symbol" required aria-describedby="radar-symbol-hint">
+                  <option value="SOL">SOL — Solana</option>
+                </select>
+                <span id="radar-symbol-hint" class="hint">Select top 100 or paste contract + resolve</span>
+              </div>
+
+              <div class="field">
+                <div class="daterange-head">
+                  <label for="radar-size">Order Size (USD) <span aria-hidden="true">*</span></label>
+                  <div class="preset-dropdown" id="radar-size-dropdown">
+                    <button
+                      type="button"
+                      id="radar-size-btn"
+                      class="preset-trigger"
+                      aria-haspopup="true"
+                      aria-expanded="false"
+                    >
+                      <span id="radar-size-label">$10k</span>
+                      <span aria-hidden="true">▾</span>
+                    </button>
+                    <div class="preset-menu" id="radar-size-menu" hidden>
+                      <div class="preset-options" id="radar-size-options" role="group" aria-label="Order size presets"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="capital-box">
+                  <span class="currency-prefix" aria-hidden="true">$</span>
+                  <input
+                    type="text"
+                    id="radar-size"
+                    name="order_size_usd"
+                    value="10000"
+                    required
+                    inputmode="decimal"
+                    pattern="^\d+(\.\d+)?$"
+                    aria-describedby="radar-size-hint"
+                  >
+                </div>
+                <span id="radar-size-hint" class="hint">Pick preset or enter custom USD</span>
+              </div>
+
+              <div class="field">
+                <label for="radar-network">DEX Network (optional)</label>
+                <input
+                  type="text"
+                  id="radar-network"
+                  name="network_slug"
+                  placeholder="solana, ethereum, base"
+                  maxlength="48"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  aria-describedby="radar-network-hint"
+                >
+                <span id="radar-network-hint" class="hint">Filter on-chain pools</span>
+              </div>
+
+              <div class="field field-submit">
+                <button type="submit" class="btn-primary" id="radar-submit-btn">scan venues</button>
+              </div>
+            </form>
+          </search>
+
+          <div id="radar-error" class="inline-alert" role="alert" hidden></div>
+          <div id="radar-warnings" class="inline-warn" role="status" hidden></div>
+
+          <div id="radar-results" hidden>
+            <div class="summary-strip">
+              <div class="kv">
+                <span class="kv-label">REF PRICE</span>
+                <span class="kv-val" id="rad-ref-price">--</span>
+              </div>
+              <div class="kv">
+                <span class="kv-label">24H CHANGE</span>
+                <span class="kv-val" id="rad-24h">--</span>
+              </div>
+              <div class="kv">
+                <span class="kv-label">BEST CEX COST</span>
+                <span class="kv-val" id="rad-best-cex">--</span>
+              </div>
+              <div class="kv">
+                <span class="kv-label">BEST DEX COST</span>
+                <span class="kv-val" id="rad-best-dex">--</span>
+              </div>
+              <div class="kv">
+                <span class="kv-label">CEX–DEX SPREAD</span>
+                <span class="kv-val" id="rad-spread">--</span>
+              </div>
+              <div class="kv kv-action">
+                <button type="button" class="btn-secondary" id="btn-snapshot-to-backtest">
+                  snapshot → backtester
+                </button>
+              </div>
+            </div>
+
+            <div class="table-section">
+              <div class="section-head">
+                <h3 id="venues-caption">Execution Venues Ranked by Total Cost</h3>
+                <span class="meta-line" id="rad-endpoints"></span>
+              </div>
+
+              <div tabindex="0" role="region" aria-labelledby="venues-caption" class="table-wrapper">
+                <table id="venues-table">
+                  <caption class="visually-hidden">Execution Venues Ranked by Total Cost</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-type="text">
+                        <button type="button" commandfor="venues-table" command="--sort">Venue</button>
+                      </th>
+                      <th scope="col" data-type="text">
+                        <button type="button" commandfor="venues-table" command="--sort">Exchange / DEX</button>
+                      </th>
+                      <th scope="col" data-type="text">
+                        <button type="button" commandfor="venues-table" command="--sort">Pair / Network</button>
+                      </th>
+                      <th scope="col" data-type="number">
+                        <button type="button" commandfor="venues-table" command="--sort">Price (USD)</button>
+                      </th>
+                      <th scope="col" data-type="number">
+                        <button type="button" commandfor="venues-table" command="--sort">Liquidity (USD)</button>
+                      </th>
+                      <th scope="col" data-type="number">
+                        <button type="button" commandfor="venues-table" command="--sort">Spread (bps)</button>
+                      </th>
+                      <th scope="col" data-type="number" aria-sort="ascending">
+                        <button type="button" commandfor="venues-table" command="--sort">Total Cost (bps)</button>
+                      </th>
+                      <th scope="col">Stream</th>
+                    </tr>
+                  </thead>
+                  <tbody id="venues-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ws-section">
+              <div class="section-head">
+                <h3>Live DEX WebSocket Tape</h3>
+                <div class="ws-controls">
+                  <span id="ws-status" class="meta-line">idle — select a DEX pool row to stream</span>
+                  <button type="button" class="btn-ghost" id="btn-ws-stop" hidden>disconnect</button>
+                </div>
+              </div>
+              <pre id="ws-log" class="terminal-log" aria-live="off">awaiting DEX pool subscription...</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: EXECUTION REPLAY & QUANTITATIVE BACKTESTER -->
+      <div role="tabpanel" id="panel-backtest" aria-labelledby="tab-backtest" hidden="until-found">
+        <div class="panel-body">
+          <form id="backtest-form" class="terminal-form" novalidate>
+            <div class="field field-token">
+              <label for="bt-symbol">Token (Top 100 / Contract) <span aria-hidden="true">*</span></label>
+              <div class="token-picker-row">
+                <input
+                  type="search"
+                  id="bt-search"
+                  placeholder="Filter or paste 0x / Solana contract"
+                  maxlength="128"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  aria-label="Filter top 100 tokens or enter contract address"
+                >
+                <button type="button" class="btn-secondary token-resolve-btn" id="bt-resolve-btn">resolve</button>
+              </div>
+              <select id="bt-symbol" name="symbol" required aria-describedby="bt-symbol-hint">
+                <option value="SOL">SOL — Solana</option>
+              </select>
+              <span id="bt-symbol-hint" class="hint">Top 100 or contract-resolved vs. BTC</span>
+            </div>
+
+            <div class="field field-daterange">
+              <div class="daterange-head">
+                <label for="bt-preset-btn">Window <span aria-hidden="true">*</span></label>
+                <div class="preset-dropdown" id="bt-preset-dropdown">
+                  <button
+                    type="button"
+                    id="bt-preset-btn"
+                    class="preset-trigger"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                  >
+                    <span id="bt-preset-label">90D</span>
+                    <span aria-hidden="true">▾</span>
+                  </button>
+                  <div class="preset-menu" id="bt-preset-menu" hidden>
+                    <div class="unit-tabs" role="group" aria-label="Timeframe unit">
+                      <button type="button" class="unit-tab" data-unit="minute" aria-pressed="false">Minute</button>
+                      <button type="button" class="unit-tab" data-unit="hour" aria-pressed="false">Hour</button>
+                      <button type="button" class="unit-tab" data-unit="day" aria-pressed="true">Day</button>
+                    </div>
+                    <div class="preset-options" id="bt-preset-options" role="group" aria-label="Fast window preset"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="date-range-box">
+                <input type="date" id="bt-start" name="time_start" aria-label="Start date or time" required>
+                <span class="date-sep" aria-hidden="true">→</span>
+                <input type="date" id="bt-end" name="time_end" aria-label="End date or time" required>
+              </div>
+              <span id="bt-range-hint" class="hint">90D — interval 1d</span>
+            </div>
+
+            <div class="field">
+              <div class="daterange-head">
+                <label for="bt-capital">Initial Capital (USD)</label>
+                <div class="preset-dropdown" id="bt-capital-dropdown">
+                  <button
+                    type="button"
+                    id="bt-capital-btn"
+                    class="preset-trigger"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                  >
+                    <span id="bt-capital-label">$10k</span>
+                    <span aria-hidden="true">▾</span>
+                  </button>
+                  <div class="preset-menu" id="bt-capital-menu" hidden>
+                    <div class="preset-options" id="bt-capital-options" role="group" aria-label="Capital presets"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="capital-box">
+                <span class="currency-prefix" aria-hidden="true">$</span>
+                <input
+                  type="text"
+                  id="bt-capital"
+                  name="initial_capital_usd"
+                  value="10000"
+                  required
+                  inputmode="decimal"
+                  pattern="^\d+(\.\d+)?$"
+                  aria-describedby="bt-capital-hint"
+                >
+              </div>
+              <span id="bt-capital-hint" class="hint">Pick preset or enter custom USD</span>
+            </div>
+
+            <div class="field">
+              <label for="bt-cost">Execution Cost (bps)</label>
+              <input
+                type="text"
+                id="bt-cost"
+                name="execution_cost_bps"
+                value="15"
+                required
+                inputmode="decimal"
+                pattern="^\d+(\.\d+)?$"
+                aria-describedby="bt-cost-hint"
+              >
+              <span id="bt-cost-hint" class="hint">Current venue friction assumption (from Radar)</span>
+            </div>
+
+            <div class="field">
+              <label for="bt-strategy">Replay Mode</label>
+              <select id="bt-strategy" name="strategy">
+                <option value="momentum_crossover">SMA(7/21) Momentum</option>
+                <option value="mean_reversion">Z-Score Mean Reversion</option>
+                <option value="buy_and_hold">Buy &amp; Hold</option>
+                <option value="custom_csv">Custom Trade CSV Journal</option>
+              </select>
+            </div>
+
+            <details class="field-full csv-disclosure" id="csv-upload-group">
+              <summary class="csv-summary">Trade Journal CSV (optional — expand to paste trades)</summary>
+              <div class="field csv-body">
+                <div class="daterange-head">
+                  <label for="bt-csv">Trade Journal CSV (entry_date,exit_date,side,entry_price,exit_price,size_usd)</label>
+                  <button type="button" class="btn-ghost chart-replay-btn" id="btn-load-sample-csv">load sample trades</button>
+                </div>
+                <textarea
+                  id="bt-csv"
+                  name="trades_csv"
+                  rows="4"
+                  spellcheck="false"
+                  placeholder="entry_date,exit_date,side&#10;2026-07-10,2026-08-02,LONG&#10;2026-09-01,2026-10-12,LONG"
+                ></textarea>
+              </div>
+            </details>
+
+            <div class="field field-submit">
+              <button type="submit" class="btn-primary" id="bt-submit-btn">run 4-pass + ai</button>
+            </div>
+          </form>
+
+          <div id="bt-error" class="inline-alert" role="alert" hidden></div>
+          <div id="bt-warnings" class="inline-warn" role="status" hidden></div>
+
+          <div id="bt-results" hidden>
+            <div class="summary-strip" id="bt-drag-strip" hidden>
+              <div class="kv">
+                <span class="kv-label">GROSS (PASS 3 @ 0 BPS)</span>
+                <span class="kv-val" id="drag-gross">--</span>
+              </div>
+              <div class="kv">
+                <span class="kv-label" id="drag-net-label">NET (PASS 4 STRESS TEST)</span>
+                <span class="kv-val" id="drag-net">--</span>
+              </div>
+              <div class="kv">
+                <span class="kv-label">STRESS-TEST DRAG</span>
+                <span class="kv-val" id="drag-delta">--</span>
+              </div>
+              <div class="kv">
+                <span class="kv-label">SHARPE IMPACT</span>
+                <span class="kv-val" id="drag-sharpe">--</span>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h3 id="bt-run-title">4-Pass Risk &amp; Execution Stress Pipeline</h3>
+              <span class="meta-line" id="bt-endpoints"></span>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="bt-run-title" class="table-wrapper">
+              <table id="metrics-table">
+                <caption class="visually-hidden">4-Pass Risk and Execution Stress Comparison</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Stress Pass</th>
+                    <th scope="col">Return</th>
+                    <th scope="col">Sharpe</th>
+                    <th scope="col">Sortino</th>
+                    <th scope="col">Profit Factor</th>
+                    <th scope="col">95% VaR (1-bar)</th>
+                    <th scope="col">Max DD</th>
+                    <th scope="col">Win Rate</th>
+                    <th scope="col">BTC Alpha</th>
+                    <th scope="col">Avg MFE / MAE</th>
+                  </tr>
+                </thead>
+                <tbody id="metrics-tbody"></tbody>
+              </table>
+            </div>
+
+            <figure class="chart-block">
+              <div class="section-head">
+                <h3>Equity Curve Replay vs. BTC Benchmark</h3>
+                <div class="chart-actions">
+                  <div class="chart-legend" id="chart-legend"></div>
+                  <button type="button" class="btn-ghost chart-replay-btn" id="btn-replay-chart">replay</button>
+                </div>
+              </div>
+              <div id="chart-readout" class="chart-readout" aria-live="polite">Hover or use ←/→ keys to inspect bar values</div>
+              <svg id="equity-chart" viewBox="0 0 920 300" tabindex="0" role="img" aria-labelledby="chart-caption"></svg>
+              <figcaption id="chart-caption" class="meta-line">
+                Click legend items to toggle curves. Hover or scrub with ←/→ to inspect exact bar equity.
+              </figcaption>
+            </figure>
+
+            <section class="ai-panel" aria-labelledby="ai-heading">
+              <div class="section-head">
+                <h3 id="ai-heading">AI Regime Analysis &amp; Counterfactual Spec</h3>
+                <span class="meta-line" id="ai-model-badge">--</span>
+              </div>
+              <div class="summary-strip" id="bt-oos-strip" hidden>
+                <div class="kv">
+                  <span class="kv-label">VALIDATION SPLIT</span>
+                  <span class="kv-val" id="oos-mode">--</span>
+                </div>
+                <div class="kv">
+                  <span class="kv-label">UNSEEN 40% PASS 4</span>
+                  <span class="kv-val" id="oos-p4">--</span>
+                </div>
+                <div class="kv">
+                  <span class="kv-label">UNSEEN 40% AI PASS 5</span>
+                  <span class="kv-val" id="oos-p5">--</span>
+                </div>
+                <div class="kv">
+                  <span class="kv-label">OOS SHARPE DELTA</span>
+                  <span class="kv-val" id="oos-sharpe">--</span>
+                </div>
+              </div>
+              <p id="ai-exec-summary" class="ai-summary"></p>
+              <div class="ai-grid">
+                <div>
+                  <h4>Regime Diagnostics</h4>
+                  <ul id="ai-diagnostics" class="terminal-list"></ul>
+                </div>
+                <div>
+                  <h4>Suggested Counterfactual Parameters</h4>
+                  <pre id="ai-params" class="terminal-log"></pre>
+                  <h4>Actionable Rules</h4>
+                  <ul id="ai-rules" class="terminal-list"></ul>
+                </div>
+              </div>
+            </section>
+
+            <div class="table-section">
+              <div class="section-head">
+                <h3 id="trades-caption">Executed Trade Replay Log (Net Execution Pass)</h3>
+              </div>
+              <div tabindex="0" role="region" aria-labelledby="trades-caption" class="table-wrapper">
+                <table id="trades-table">
+                  <caption class="visually-hidden">Executed Trade Replay Log</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Entry</th>
+                      <th scope="col">Exit</th>
+                      <th scope="col">Side</th>
+                      <th scope="col">Entry $</th>
+                      <th scope="col">Exit $</th>
+                      <th scope="col">Weight</th>
+                      <th scope="col">Net Ret</th>
+                      <th scope="col">MFE / MAE</th>
+                      <th scope="col">F&amp;G</th>
+                      <th scope="col">BTC Ret</th>
+                    </tr>
+                  </thead>
+                  <tbody id="trades-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sr-status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js?v=16" defer></script>
+</body>
+</html>
